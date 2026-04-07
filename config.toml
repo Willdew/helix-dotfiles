@@ -1,0 +1,80 @@
+theme = "tokyonight"
+
+[editor]
+scrolloff = 8
+line-number = "relative"
+mouse = true
+bufferline = "multiple"
+color-modes = true
+popup-border = "all"
+end-of-line-diagnostics = "hint"
+jump-label-alphabet = "jfkdls;aurieowpqnvmcxz"
+
+[editor.soft-wrap]
+enable = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.file-picker]
+hidden = true
+
+[editor.statusline]
+left = ["mode", "spinner","workspace-diagnostics","register"]
+center = ["file-name", "version-control"]
+right = ["diagnostics", "selections", "position", "file-encoding", "file-line-ending", "file-type"]
+separator = "│"
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+diagnostics = ["warning", "error"]
+workspace-diagnostics = ["warning", "error"]
+
+[editor.lsp]
+display-inlay-hints=true
+auto-signature-help=true
+display-messages = true
+
+[editor.indent-guides]
+render = true
+character = "┊"
+skip-levels = 1
+
+[editor.inline-diagnostics]
+cursor-line = "warning" 
+
+[keys.normal]
+"X" = ["extend_line_up", "extend_to_line_bounds"]
+C-g = [
+    ":write-all",
+    ":insert-output lazygit >/dev/tty",
+    ":redraw",
+    ":reload-all"
+]
+C-y = [
+  ":sh rm -f /tmp/unique-file-h21a434",
+  ":insert-output yazi '%{buffer_name}' --chooser-file=/tmp/unique-file-h21a434",
+  ":insert-output echo \"x1b[?1049h\" > /dev/tty",
+  ":open %sh{cat /tmp/unique-file-h21a434}",
+  ":redraw",
+]
+C-p = [
+  ":pipe python"
+]
+C-r = [
+  ":sh zathura /home/optimatrix/Documents/temp/hx_cs.pdf"
+]
+C-o = ":open ~/.config/helix/config.toml" # Maps Ctrl-o to opening of the helix config file
+C-S-o = ":open ~/.config/helix/languages.toml" # Maps Ctrl-o to opening of the helix config file
+
+"ret" = "goto_word"
+"S-l" = ":buffer-next"
+"S-h" = ":buffer-previous"
+A-k= "@maf<A-;>;"
+A-j = "@maf;"
+
+[keys.normal.backspace]  
+d = ":buffer-close"
+o = ":buffer-close-others"
